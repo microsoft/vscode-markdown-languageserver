@@ -24,7 +24,7 @@ extends:
       - name: vscode-markdown-languageserver
 
         buildSteps:
-          - script: npm install
+          - script: npm ci
             displayName: Install dependencies
 
           - script: npm run compile
