@@ -1,7 +1,7 @@
 # Changelog
 
 
-# 0.5.1 — December 25, 2026
+# Unreleased
 - Fix a crash when updating relative links pasted between Markdown documents ([microsoft/vscode#323131](https://github.com/microsoft/vscode/issues/323131)).
 - Send Node.js console output as strings in `window/logMessage` notifications, including when logging objects or errors ([#8](https://github.com/microsoft/vscode-markdown-languageserver/issues/8)).
 - Keep unsaved edits in memory when a watched file changes on disk so diagnostics use the open document's contents ([#26](https://github.com/microsoft/vscode-markdown-languageserver/pull/26)).
