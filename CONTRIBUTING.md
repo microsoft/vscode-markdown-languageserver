@@ -8,7 +8,7 @@ Most of the language features are implemented in the upstream [Markdown Language
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 24.23.0 (see `.nvmrc`)
+- [Node.js](https://nodejs.org/) 24.23.0 or newer (`.nvmrc` selects the minimum supported version)
 - npm 11.21.3
 
 To get started:
@@ -17,7 +17,7 @@ To get started:
 npm ci
 ```
 
-The repository enforces these runtime versions and only permits reviewed dependency install scripts listed in `package.json`.
+The repository enforces these tool requirements and only permits reviewed dependency install scripts listed in `package.json`.
 
 ### Building
 
