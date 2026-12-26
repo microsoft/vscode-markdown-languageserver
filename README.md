@@ -109,7 +109,7 @@ Get a list of all markdown files in the workspace.
 
 ## Contribute
 
-Building this repository requires Node.js 24.23.0 or newer and npm 11.21.3. The [`.nvmrc`](./.nvmrc) selects the minimum supported Node.js version. See [Contributing](./CONTRIBUTING.md) for setup instructions.
+Building this repository requires Node.js 24.23.0 or newer and npm 11.21.3 or newer. The [`.nvmrc`](./.nvmrc) selects the minimum supported Node.js version. See [Contributing](./CONTRIBUTING.md) for setup instructions.
 
 The source code of the Markdown language server can be found in the [VSCode repository](https://github.com/microsoft/vscode) at [extensions/markdown-language-features/server](https://github.com/microsoft/vscode/tree/master/extensions/markdown-language-features/server).
 

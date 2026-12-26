@@ -9,7 +9,7 @@ Most of the language features are implemented in the upstream [Markdown Language
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) 24.23.0 or newer (`.nvmrc` selects the minimum supported version)
-- npm 11.21.3
+- npm 11.21.3 or newer
 
 To get started:
 
