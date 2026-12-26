@@ -1,5 +1,7 @@
 # Changelog
 
+# Unreleased
+- Require Node.js 24.23.0 or newer and npm 11.21.3.
 
 # 0.5.0 — June 9, 2026
 - Pick up [Markdown Language Service](https://github.com/microsoft/vscode-markdown-languageservice) 0.5.0.  See [CHANGELOG](https://github.com/microsoft/vscode-markdown-languageservice/blob/main/CHANGELOG.md#050-june-9-2026) for details.
