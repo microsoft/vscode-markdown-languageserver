@@ -6,15 +6,16 @@
 import * as assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
 import { test, TestContext } from 'node:test';
-import { CancellationToken, createConnection, createProtocolConnection, DidChangeTextDocumentNotification, DidCloseTextDocumentNotification, DidOpenTextDocumentNotification, NotebookDocuments, StreamMessageReader, StreamMessageWriter, TextDocuments } from 'vscode-languageserver/node.js';
+import { CancellationToken, createConnection, createProtocolConnection, DidChangeTextDocumentNotification, DidCloseTextDocumentNotification, DidOpenTextDocumentNotification, InitializeRequest, NotebookDocuments, Range, StreamMessageReader, StreamMessageWriter, TextDocuments, TextEdit } from 'vscode-languageserver/node.js';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import * as md from 'vscode-markdown-languageservice';
 import { URI } from 'vscode-uri';
 import { getLsConfiguration } from '../config';
 import * as protocol from '../protocol';
+import { startVsCodeServer } from '../server';
 import { VsCodeClientWorkspace } from '../workspace';
 
-function createWorkspace(t: TestContext) {
+function createConnections(t: TestContext) {
 	const input = new PassThrough();
 	const output = new PassThrough();
 	const server = createConnection(new StreamMessageReader(input), new StreamMessageWriter(output));
@@ -25,7 +26,11 @@ function createWorkspace(t: TestContext) {
 		input.destroy();
 		output.destroy();
 	});
+	return { server, client };
+}
 
+function createWorkspace(t: TestContext) {
+	const { server, client } = createConnections(t);
 	const documents = new TextDocuments(TextDocument);
 	const notebooks = new NotebookDocuments(documents);
 	const logger: md.ILogger = { level: md.LogLevel.Off, log: () => { } };
@@ -61,6 +66,33 @@ function createWorkspace(t: TestContext) {
 		synchronize: () => client.sendRequest('test/synchronize'),
 	};
 }
+
+test('Rewrites relative links pasted over a selection in another folder', async t => {
+	const { server, client } = createConnections(t);
+	await startVsCodeServer(server);
+	client.onRequest(protocol.parse, () => []);
+	client.listen();
+	await client.sendRequest(InitializeRequest.type, { processId: null, rootUri: null, capabilities: {} });
+
+	const uri = 'file:///workspace/source.md';
+	const pasteIntoDoc = 'file:///workspace/sub/target.md';
+	const text = '[link](file.md)';
+	await client.sendNotification(DidOpenTextDocumentNotification.type, {
+		textDocument: { uri, languageId: 'markdown', version: 1, text },
+	});
+	await client.sendNotification(DidOpenTextDocumentNotification.type, {
+		textDocument: { uri: pasteIntoDoc, languageId: 'markdown', version: 1, text: '\n- old' },
+	});
+
+	const metadata = await client.sendRequest(protocol.prepareUpdatePastedLinks, {
+		uri, ranges: [Range.create(0, 0, 0, text.length)],
+	});
+	const range = Range.create(1, 2, 1, 5);
+	const edits = await client.sendRequest(protocol.getUpdatePastedLinksEdit, {
+		pasteIntoDoc, metadata, edits: [TextEdit.replace(range, text)],
+	});
+	assert.deepStrictEqual(edits, [TextEdit.replace(range, '[link](../file.md)')]);
+});
 
 for (const languageId of ['markdown', 'prompt', 'instructions', 'chatagent', 'skill', 'custom-markdown']) {
 	test(`Updates link ranges after unsaved edits in ${languageId} documents`, async t => {

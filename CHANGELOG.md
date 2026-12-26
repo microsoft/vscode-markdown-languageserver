@@ -3,6 +3,13 @@
 # Unreleased
 - Require Node.js 24.23.0 or newer and npm 11.21.3 or newer.
 
+# Unreleased
+- Fix a crash when updating relative links pasted between Markdown documents ([microsoft/vscode#323131](https://github.com/microsoft/vscode/issues/323131)).
+- Send Node.js console output as strings in `window/logMessage` notifications, including when logging objects or errors ([#8](https://github.com/microsoft/vscode-markdown-languageserver/issues/8)).
+- Keep unsaved edits in memory when a watched file changes on disk so diagnostics use the open document's contents ([#26](https://github.com/microsoft/vscode-markdown-languageserver/pull/26)).
+- Keep links up to date after unsaved edits in Markdown language variants synchronized by the client ([#28](https://github.com/microsoft/vscode-markdown-languageserver/pull/28)).
+- Update esbuild and pin dependency versions for reproducible builds ([#24](https://github.com/microsoft/vscode-markdown-languageserver/pull/24), [#29](https://github.com/microsoft/vscode-markdown-languageserver/pull/29)).
+
 # 0.5.0 — June 9, 2026
 - Pick up [Markdown Language Service](https://github.com/microsoft/vscode-markdown-languageservice) 0.5.0.  See [CHANGELOG](https://github.com/microsoft/vscode-markdown-languageservice/blob/main/CHANGELOG.md#050-june-9-2026) for details.
 
