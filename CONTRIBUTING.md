@@ -8,14 +8,16 @@ Most of the language features are implemented in the upstream [Markdown Language
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 22 or newer
-- npm (bundled with Node.js)
+- [Node.js](https://nodejs.org/) 24.23.0 (see `.nvmrc`)
+- npm 11.21.3
 
 To get started:
 
 ```bash
-npm install
+npm ci
 ```
+
+The repository enforces these runtime versions and only permits reviewed dependency install scripts listed in `package.json`.
 
 ### Building
 
@@ -37,7 +39,7 @@ Run the server's regression tests with `npm test`. The document workspace trusts
 
 ### Testing in VS Code
 
-You can test your local changes against the VS Code source by using [`npm link`](https://docs.npmjs.com/cli/v10/commands/npm-link).
+You can test your local changes against the VS Code source by using [`npm link`](https://docs.npmjs.com/cli/v11/commands/npm-link).
 
 1. Build this project so the latest output is available:
 

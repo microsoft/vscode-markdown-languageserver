@@ -6,7 +6,18 @@
   "author": "Microsoft Corporation",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": "^24.23.0",
+    "npm": "^11.21.3"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.23.0"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "^11.21.3"
+    }
   },
   "main": "./dist/node/workerMain.js",
   "browser": "./dist/browser/workerMain.js",
@@ -29,6 +40,9 @@
     "@typescript/native-preview": "7.0.0-dev.20260423.1",
     "esbuild": "0.28.1",
     "path-browserify": "1.0.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
   },
   "scripts": {
     "test": "node esbuild.mjs --test && node --test \"out/test/*.test.js\"",

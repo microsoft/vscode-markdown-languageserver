@@ -22,6 +22,8 @@ extends:
   parameters:
     npmPackages:
       - name: vscode-markdown-languageserver
+        nodeVersion: 24.23.0
+        publishNpmVersion: 11.21.3
 
         buildSteps:
           - script: npm ci
