@@ -22,13 +22,14 @@ extends:
   parameters:
     npmPackages:
       - name: vscode-markdown-languageserver
-        nodeVersion: '>=24.23.0'
+        nodeVersion: '24.23.0'
         publishNpmVersion: 11.21.3
 
         buildSteps:
           - task: UseNode@1
             inputs:
-              version: '>=24.23.0'
+              versionSource: fromFile
+              versionFilePath: .nvmrc
             displayName: Install Node.js
 
           - script: npm ci
